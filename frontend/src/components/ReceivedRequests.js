@@ -25,7 +25,7 @@ const ReceivedRequests = () => {
   const handleUpdate = async (id) => {
     const update = inputs[id];
     if (!update) return alert("Enter a message or meeting link");
-    await apiPut(`/requests/${id}`, update);
+    await apiPut(`/api/requests/${id}`, update);
     alert("Updated successfully");
     fetchReceivedRequests();
   };

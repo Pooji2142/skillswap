@@ -8,19 +8,24 @@ import authRoutes from "./routes/authRoutes.js";
 import skillRoutes from "./routes/skillRoutes.js";
 import requestRoutes from "./routes/requestRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
+import profileRoutes from "./routes/profileRoutes.js";
 
 dotenv.config();
 
 const app = express();
 app.use(express.json());
 
-// ✅ CORS setup — allow both local & deployed frontend
+const frontendOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+if (frontendOrigins.length === 0) {
+  throw new Error("FRONTEND_URL must contain at least one frontend origin.");
+}
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",                   // local React dev
-      "https://skill-swap-project.netlify.app",  // your deployed frontend on Netlify
-    ],
+    origin: frontendOrigins,
     credentials: true,
   })
 );
@@ -30,6 +35,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/skills", skillRoutes);
 app.use("/api/requests", requestRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/profile", profileRoutes);
 
 // ✅ TEST route to confirm server works
 app.get("/", (req, res) => {

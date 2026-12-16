@@ -1,62 +1,83 @@
 # SkillSwap 🤝
 
-SkillSwap is a MERN stack web application that allows users to share, learn, and exchange skills with others. Users can add their skills, request skills from others, and collaborate through a simple and intuitive interface.
+SkillSwap is a MERN stack web application that allows users to share, learn, and exchange skills with others. Users can add their skills, explore skills offered by other users, send skill requests, and communicate through one-to-one chat after a request is accepted.
 
-------------------------------------------------------------------------------------------------------------------------------------------
+The platform also provides user profile management and password-changing functionality.
+
+---
 
 ## ⚡ How It Works
 
-1. Users **register or login** to access the platform.
-2. Users can **add their skills** and **browse skills** offered by others.
-3. Users can **send skill requests** to others; the receiver can **accept or reject** the request.
-4. Once a request is accepted, users can **chat one-to-one** to coordinate learning/exchange.
-5. **Protected routes** ensure only authenticated users can access certain features.
-6. All data (users, skills, requests, messages) is stored in **MongoDB**, handled via **Express.js APIs**, and consumed in the **React frontend**.
+1. Users register or log in to access the platform.
+2. Users can add and manage their skills.
+3. Users can explore skills offered by other users.
+4. Users can send skill requests, which the receiver can accept or reject.
+5. Once a request is accepted, users can communicate through one-to-one chat.
+6. Users can view their profile details and change their account password.
+7. Protected routes ensure that only authenticated users can access restricted features.
+8. MongoDB stores application data, Express.js provides APIs, and React.js handles the frontend.
 
-------------------------------------------------------------------------------------------------------------------------------------------
+---
 
 ## 📸 Screenshots
 
-For all screenshots of SkillSwap, see [here](screenshots/README.md)
+For screenshots of SkillSwap, see [here](screenshots/README.md).
 
-------------------------------------------------------------------------------------------------------------------------------------------
+---
 
 ## 🚀 Features
 
-1. **User Authentication**  
-   - Register and login functionality.
-   - Passwords securely hashed.
-   - Protected routes for authenticated users only.
+### 1. User Authentication
+- User registration and login.
+- Passwords securely hashed using bcrypt.
+- JWT-based authentication.
+- Protected routes for authenticated users.
 
-2. **Skill Management**  
-   - Users can add, edit, or delete their skills.
-   - Browse all skills offered by other users.
+### 2. Skill Management
+- Add new skills.
+- Edit existing skills.
+- Delete skills.
+- Browse skills offered by other users.
 
-3. **Skill Requests**  
-   - Send requests to other users to learn their skills.
-   - Request receiver can accept or reject requests.
+### 3. Skill Requests
+- Send requests to other users to learn their skills.
+- View sent and received requests.
+- Accept or reject received requests.
+- Manage learning requests.
 
-4. **Chat System**  
-   - One-to-one chat after a request is accepted.
-   - Real-time messaging (optional: using Socket.io).
+### 4. One-to-One Chat
+- Chat between users after a skill request is accepted.
+- Messages are stored in MongoDB.
+- Periodic message fetching to display updated conversations.
 
-5. **Data Storage**  
-   - MongoDB stores users, skills, requests, and messages.
-   - Express.js APIs handle CRUD operations.
-   - React.js frontend consumes APIs.
+### 5. User Profile Management
+- View registered user details, including name and email.
+- Change the current account password.
+- Validate the current password before updating.
+- Password strength validation.
+- Confirm the new password before submission.
 
-6. **Protected Routes**  
-   - Only logged-in users can access certain pages like adding skills, sending requests, and chatting.
+### 6. Protected Routes
+- Restrict access to authenticated users.
+- Redirect unauthenticated users to the login page.
+- Protect profile, skills, explore, and learning pages.
 
---------------------------------------------------------------------------------------------------------------------------------------------
+### 7. Responsive User Interface
+- Built using React.js and Bootstrap.
+- Navigation bar with profile dropdown.
+- Consistent styling across application pages.
+
+---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
 - React.js
 - React Router
-- Axios
-- CSS 
+- JavaScript
+- Bootstrap
+- Bootstrap Icons
+- Fetch API
 
 ### Backend
 - Node.js
@@ -64,18 +85,23 @@ For all screenshots of SkillSwap, see [here](screenshots/README.md)
 - MongoDB
 - Mongoose
 - JWT Authentication
+- bcryptjs
+
+### Database
+- MongoDB Atlas
 
 ### Deployment
-- Frontend: Netlify
+- Frontend: Vercel
 - Backend: Render
 - Database: MongoDB Atlas
 
------------------------------------------------------------------------------------------------------------------------------------------------
+---
 
 ## 📂 Project Structure
 
 ```text
-SKILLSWAP_COPY/
+SKILLSWAP/
+│
 ├── backend/
 │   ├── middleware/
 │   │   └── authMiddleware.js
@@ -88,6 +114,7 @@ SKILLSWAP_COPY/
 │   │
 │   ├── routes/
 │   │   ├── authRoutes.js
+│   │   ├── profileRoute.js
 │   │   ├── skillRoutes.js
 │   │   ├── requestRoutes.js
 │   │   └── messageRoutes.js
@@ -98,7 +125,6 @@ SKILLSWAP_COPY/
 │   └── server.js
 │
 ├── frontend/
-│   ├── build/
 │   ├── public/
 │   ├── src/
 │   │   ├── assets/
@@ -110,6 +136,7 @@ SKILLSWAP_COPY/
 │   │   │   ├── Learning.js
 │   │   │   ├── Login.js
 │   │   │   ├── MySkills.js
+│   │   │   ├── Profile.js
 │   │   │   ├── ReceivedRequests.js
 │   │   │   ├── Register.js
 │   │   │   └── SentRequests.js
@@ -121,50 +148,129 @@ SKILLSWAP_COPY/
 │   │   ├── App.js
 │   │   ├── index.js
 │   │   ├── reportWebVitals.js
-│   │   └── setUpTests.js
+│   │   └── setupTests.js
 │   │
 │   └── package.json
 │
 ├── README.md
 └── .gitignore
-
-
 ```
-------------------------------------------------------------------------------------------------------------------------------------
 
-# ⚙️ Installation & Setup
+---
 
-### Backend
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Pooji2142/skillswap.git
+cd skillswap
+```
+
+### 2. Backend Setup
+
 ```bash
 cd backend
 npm install
+```
+
+Create a `.env` file inside the backend folder:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+PORT=5000
+```
+
+Start the backend server:
+
+```bash
 npm run dev
 ```
-Create a .env file in the backend folder:
 
-```
-.env
-Copy code
-MONGO_URI=your_mongodb_url
-JWT_SECRET=your_secret
-PORT=5000
+Backend runs at:
 
-```
-Frontend
+`http://localhost:5000`
+
+### 3. Frontend Setup
+
+Open another terminal:
+
 ```bash
-Copy code
 cd frontend
 npm install
-npm start
-
 ```
 
-The application will run on:
+Create a `.env` file inside the frontend folder:
 
-Frontend: http://localhost:3000
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
 
-Backend: http://localhost:5000
+Start the React application:
 
+```bash
+npm start
+```
 
-----------------------------------------------------------------------------------------------------------------
+Frontend runs at:
 
+`http://localhost:3000`
+
+---
+
+## 🔗 API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Log in a user |
+
+### Profile
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/profile` | Fetch logged-in user's profile |
+| PUT | `/api/profile/change-password` | Change account password |
+
+*Profile endpoints require JWT authentication.*
+
+---
+
+## 🌐 Deployment
+
+SkillSwap is deployed using the following services:
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+
+For deployment, configure the required environment variables in the respective hosting platforms.
+
+Frontend environment variable:
+
+```env
+REACT_APP_API_URL=your_deployed_backend_url
+```
+
+Backend environment variables:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+PORT=5000
+```
+
+---
+
+## 🎯 Project Objective
+
+The main objective of SkillSwap is to create a platform where people can learn from each other by sharing their knowledge and skills. It encourages collaborative learning by connecting users with different skill sets and providing a simple way to exchange knowledge.
